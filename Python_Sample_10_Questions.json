@@ -1,0 +1,335 @@
+{
+  "type": "ExamTrainerBank",
+  "version": 2,
+  "id": "64d370fc-5684-4b08-bf51-b32e983b80e4",
+  "name": "Python Sample Exam - 10 Questions",
+  "questions": [
+    {
+      "id": "1",
+      "number": 1,
+      "text": "Which symbol starts a single-line comment in Python?",
+      "options": [
+        {
+          "id": "A",
+          "text": "//"
+        },
+        {
+          "id": "B",
+          "text": "#"
+        },
+        {
+          "id": "C",
+          "text": "--"
+        },
+        {
+          "id": "D",
+          "text": "/*"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "explanation": "Python uses # to introduce a comment.\n\nReference: https://www.w3schools.com/python/python_comments.asp",
+      "type": "choice",
+      "section": "Syntax",
+      "clues": {
+        "question": []
+      }
+    },
+    {
+      "id": "2",
+      "number": 2,
+      "text": "Which statement assigns the integer 12 to a variable named score?",
+      "options": [
+        {
+          "id": "A",
+          "text": "int score = 12"
+        },
+        {
+          "id": "B",
+          "text": "score == 12"
+        },
+        {
+          "id": "C",
+          "text": "score = 12"
+        },
+        {
+          "id": "D",
+          "text": "let score = 12"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "explanation": "The assignment operator = binds a value to a name.\n\nReference: https://www.w3schools.com/python/python_variables.asp",
+      "type": "choice",
+      "section": "Variables",
+      "clues": {
+        "question": []
+      }
+    },
+    {
+      "id": "3",
+      "number": 3,
+      "text": "What is the data type of 3.5?",
+      "options": [
+        {
+          "id": "A",
+          "text": "float"
+        },
+        {
+          "id": "B",
+          "text": "int"
+        },
+        {
+          "id": "C",
+          "text": "str"
+        },
+        {
+          "id": "D",
+          "text": "bool"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "explanation": "A number with a decimal point is a float.\n\nReference: https://www.w3schools.com/python/python_datatypes.asp",
+      "type": "choice",
+      "section": "Data Types",
+      "clues": {
+        "question": []
+      }
+    },
+    {
+      "id": "4",
+      "number": 4,
+      "text": "What does this code print?\n\nprint(\"Python\"[0])",
+      "options": [
+        {
+          "id": "A",
+          "text": "y"
+        },
+        {
+          "id": "B",
+          "text": "Python"
+        },
+        {
+          "id": "C",
+          "text": "0"
+        },
+        {
+          "id": "D",
+          "text": "P"
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "explanation": "String indexing starts at zero, so index 0 selects P.\n\nReference: https://www.w3schools.com/python/python_strings.asp",
+      "type": "choice",
+      "section": "Strings",
+      "clues": {
+        "question": []
+      }
+    },
+    {
+      "id": "5",
+      "number": 5,
+      "text": "What is the result of 17 % 5?",
+      "options": [
+        {
+          "id": "A",
+          "text": "3"
+        },
+        {
+          "id": "B",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "text": "3.4"
+        },
+        {
+          "id": "D",
+          "text": "12"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "explanation": "The modulo operator returns the remainder, which is 2.\n\nReference: https://www.w3schools.com/python/python_operators.asp",
+      "type": "choice",
+      "section": "Operators",
+      "clues": {
+        "question": []
+      }
+    },
+    {
+      "id": "6",
+      "number": 6,
+      "text": "Which two statements create a Python list? (Choose two.)",
+      "options": [
+        {
+          "id": "A",
+          "text": "x = [1, 2]"
+        },
+        {
+          "id": "B",
+          "text": "x = (1, 2)"
+        },
+        {
+          "id": "C",
+          "text": "x = list((1, 2))"
+        },
+        {
+          "id": "D",
+          "text": "x = {1, 2}"
+        }
+      ],
+      "correct": [
+        "A",
+        "C"
+      ],
+      "explanation": "Square brackets and the list() constructor create lists.\n\nReference: https://www.w3schools.com/python/python_lists.asp",
+      "type": "choice",
+      "section": "Lists",
+      "clues": {
+        "question": []
+      }
+    },
+    {
+      "id": "7",
+      "number": 7,
+      "text": "What does this code print?\n\nstudent = {\"name\": \"Ali\", \"age\": 16}\nprint(student[\"age\"])",
+      "options": [
+        {
+          "id": "A",
+          "text": "age"
+        },
+        {
+          "id": "B",
+          "text": "Ali"
+        },
+        {
+          "id": "C",
+          "text": "16"
+        },
+        {
+          "id": "D",
+          "text": "An error"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "explanation": "The key age maps to the integer 16.\n\nReference: https://www.w3schools.com/python/python_dictionaries.asp",
+      "type": "choice",
+      "section": "Dictionaries",
+      "clues": {
+        "question": []
+      }
+    },
+    {
+      "id": "8",
+      "number": 8,
+      "text": "Which keyword introduces an additional condition after an if statement?",
+      "options": [
+        {
+          "id": "A",
+          "text": "elseif"
+        },
+        {
+          "id": "B",
+          "text": "else if"
+        },
+        {
+          "id": "C",
+          "text": "then"
+        },
+        {
+          "id": "D",
+          "text": "elif"
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "explanation": "Python uses elif to test another condition when previous conditions are false.\n\nReference: https://www.w3schools.com/python/python_conditions.asp",
+      "type": "choice",
+      "section": "Conditions",
+      "clues": {
+        "question": []
+      }
+    },
+    {
+      "id": "9",
+      "number": 9,
+      "text": "What does this code print?\n\nfor i in range(3):\n    print(i)",
+      "options": [
+        {
+          "id": "A",
+          "text": "0, 1, 2 (on separate lines)"
+        },
+        {
+          "id": "B",
+          "text": "1, 2, 3 (on separate lines)"
+        },
+        {
+          "id": "C",
+          "text": "0, 1, 2, 3 (on separate lines)"
+        },
+        {
+          "id": "D",
+          "text": "3 only"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "explanation": "range(3) produces 0, 1 and 2, excluding the stop value.\n\nReference: https://www.w3schools.com/python/python_for_loops.asp",
+      "type": "choice",
+      "section": "Loops",
+      "clues": {
+        "question": []
+      }
+    },
+    {
+      "id": "10",
+      "number": 10,
+      "text": "Which keyword defines a function in Python?",
+      "options": [
+        {
+          "id": "A",
+          "text": "function"
+        },
+        {
+          "id": "B",
+          "text": "def"
+        },
+        {
+          "id": "C",
+          "text": "func"
+        },
+        {
+          "id": "D",
+          "text": "define"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "explanation": "The def keyword introduces a function definition.\n\nReference: https://www.w3schools.com/python/python_functions.asp",
+      "type": "choice",
+      "section": "Functions",
+      "clues": {
+        "question": []
+      }
+    }
+  ],
+  "properties": {
+    "minutes": 15,
+    "threshold": 70
+  },
+  "created": 1798361322541,
+  "revision": 1
+}
