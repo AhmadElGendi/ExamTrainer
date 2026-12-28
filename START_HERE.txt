@@ -1,0 +1,16 @@
+ExamTrainer V4.5
+
+1. Extract this ZIP to a folder and open ExamTrainer.html in your browser.
+2. In Study mode, check Auto Answer on the lower bar to show answers automatically without selecting them. Press Read once; Next and Previous keep reading until you press Stop. Settings is available on the question bar.
+3. In Settings, choose between one and three question-search websites from ten distinct providers such as Google, Bing, Yahoo, Baidu and Yandex, or use custom URLs.
+4. Windows voice greyed out? Export a full backup first, start Start-Windows-Voice.cmd, keep its window open, and open http://127.0.0.1:48765/ in the desired browser. Import your backup once there. The app includes the same instructions in its voice settings.
+5. See ExamTrainerWeb/README.md for details and test limitations.
+
+Navigation: The lower bar has First, Last and a Q-number box with Go. Q uses the displayed question number, which can differ from item position in a shuffled exam.
+
+If the Windows helper is blocked as unsigned, open Windows PowerShell, change to the folder where you extracted the files, and run:
+
+Set-Location -LiteralPath 'YOUR-EXTRACTED-FOLDER'
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$PWD\Start-Windows-Voice.ps1"
+
+Replace YOUR-EXTRACTED-FOLDER with your folder path. This bypass applies to the launched PowerShell process and Group Policy can override it.

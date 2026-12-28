@@ -1,0 +1,24 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),crypto=require('node:crypto'),E=require('./ExamTrainerWeb/engine.js');
+class Element{constructor(){this.value='';this.checked=false;this.style={};this.dataset={};this.events={};this.classList={add(){},remove(){},toggle(){}};this.open=false;}addEventListener(k,f){this.events[k]=f;}showModal(){this.open=true}close(){this.open=false}append(){}select(){}remove(){}}
+const el={};const get=id=>el[id]??=new Element();const doc={querySelector:get,querySelectorAll:()=>[],createElement:()=>new Element(),body:new Element(),styleSheets:[]};
+let spoken=[],requests=[],nativeID='';
+const speech={getVoices:()=>[],speak:u=>spoken.push(u),cancel(){},pause(){},resume(){},addEventListener(){}};
+const fakeFetch=async(url,opt={})=>{requests.push({url,opt});if(url==='/api/voices')return{ok:true,json:async()=>({token:'test-token',voices:[{name:'Windows Alice',lang:'en-US'}]})};if(url==='/api/speak'){nativeID=JSON.parse(opt.body).id;return{ok:true,json:async()=>({ok:true})}}if(url==='/api/status')return{ok:true,json:async()=>({id:nativeID,state:'Ready'})};return{ok:true,json:async()=>({ok:true})};};
+const ctx=vm.createContext({console,document:doc,crypto,TrainerEngine:E,URL,Blob,fetch:fakeFetch,setTimeout,clearTimeout,setInterval,clearInterval,confirm:()=>true,navigator:{},getSelection:()=>({isCollapsed:true}),SpeechSynthesisUtterance:class{constructor(text){this.text=text;}},window:{location:{protocol:'http:',hostname:'127.0.0.1',port:'48765'},speechSynthesis:speech,addEventListener(){}}});
+for(const f of ['search-presets.js','app.js','player.js','designer.js','extras.js'])vm.runInContext(fs.readFileSync('ExamTrainerWeb/'+f,'utf8'),ctx,{filename:f});
+const run=s=>vm.runInContext(s,ctx);const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{
+run(`db={transaction:()=>{const x={objectStore:()=>({put:()=>setTimeout(()=>x.oncomplete(),0)})};return x}};
+const sample={type:'choice',text:'Select two.',options:[{id:'A',text:'First'},{id:'B',text:'Second'},{id:'C',text:'Third'}],correct:['A','B']};
+state.banks=[{id:'b',name:'Example',revision:0,properties:{minutes:90,threshold:70},questions:[{...clone(sample),id:'1',number:1},{...clone(sample),id:'2',number:2},{...clone(sample),id:'3',number:3}]}];bank=state.banks[0];state.attempts['b:2']={right:0,wrong:12};start('Study');`);
+assert.equal(run('session.mistakes.length'),0,'Previous session counts must not leak into new session');
+assert.ok(get('#app').innerHTML.includes('id="check"'),'Study mode has Check Answer');
+run("session.answers['1']=['C']");get('#check').events.click();assert.deepEqual(Array.from(run('session.mistakes')),['1']);assert.ok(get('#app').innerHTML.includes('Incorrect'),'Study mode displays incorrect feedback after checking');
+run('startMistakes()');assert.equal(run('session.parentSession.mode'),'Study');assert.equal(run('session.questions.length'),1);assert.ok(run('state.savedSession.parentSession'));
+run("session.answers['1']=['A','B']");get('#check').events.click();assert.equal(run('session.parentSession.mistakes.length'),0);run('returnToParentSession()');assert.equal(run('session.mode'),'Study');assert.deepEqual(Array.from(run("session.answers['1']")),['C']);assert.equal(run('session.mistakes.length'),0);
+run("start('Exam');session.questions=clone(bank.questions);session.answers={'1':['C'],'3':['A','B']};finish(false)");assert.deepEqual(Array.from(run('session.mistakes')),['1'],'Exam mistakes exclude unanswered questions');assert.ok(get('#app').innerHTML.includes('id="resultmistakes"'));
+run("session.finished=false;session.checked={};session.index=0;state.config.voicePause=0;state.config.voice1='';state.config.voice2='';render();readQuestion(session.questions[0],false)");assert.ok(get('#app').innerHTML.includes('id="voicesettings"'));const question=spoken.at(-1);question.onend();await sleep(15);const options=spoken.at(-1);assert.notEqual(options,question);assert.match(options.text,/Answer choices/);assert.doesNotMatch(options.text,/correct answer/i);options.onend();run('stopVoice()');
+run("session.mode='Practice';session.checked={'1':true};state.config.voice1='native-windows:Windows Alice';state.config.voice2='native-windows:Windows Alice';state.config.voicePause=0;readQuestion(session.questions[0],false)");await sleep(650);
+assert.ok(requests.some(x=>x.url==='/api/voices'));assert.ok(requests.filter(x=>x.url==='/api/speak').length>=2,'Native helper reads question and revealed answer');assert.ok(requests.some(x=>x.url==='/api/status'));assert.match(JSON.parse(requests.find(x=>x.url==='/api/speak').opt.body).voice,/Windows Alice/);run('stopVoice()');
+console.log('PASS: session-only mistakes, Study checks, separate retry and return, submitted Exam unanswered handling, hidden-answer speech, simulated Windows speech bridge.');
+})().catch(e=>{console.error(e);process.exitCode=1});
